@@ -16,6 +16,28 @@ import CoursesScreen from './src/screens/CoursesScreen';
 import ScheduleScreen from './src/screens/ScheduleScreen';
 import ResultsScreen from './src/screens/ResultsScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
+<<<<<<< HEAD
+=======
+import AssignmentsScreen from './src/screens/AssignmentsScreen';
+import CampusMapScreen from './src/screens/CampusMapScreen';
+import FocusTimerScreen from './src/screens/FocusTimerScreen';
+import GpaCalculatorScreen from './src/screens/GpaCalculatorScreen';
+import CourseDetailScreen from './src/screens/CourseDetailScreen';
+import ExamScheduleScreen from './src/screens/ExamScheduleScreen';
+import LibraryScreen from './src/screens/LibraryScreen';
+import NotificationsScreen from './src/screens/NotificationsScreen';
+import SettingsScreen from './src/screens/SettingsScreen';
+import AttendanceScreen from './src/screens/AttendanceScreen';
+import TranscriptScreen from './src/screens/TranscriptScreen';
+import CafeteriaMenuScreen from './src/screens/CafeteriaMenuScreen';
+import RoomBookingScreen from './src/screens/RoomBookingScreen';
+import ShuttleBusScreen from './src/screens/ShuttleBusScreen';
+import LectureNotesScreen from './src/screens/LectureNotesScreen';
+import TeacherContactScreen from './src/screens/TeacherContactScreen';
+import DormitoryScreen from './src/screens/DormitoryScreen';
+import EventsScreen from './src/screens/EventsScreen';
+import ClubsScreen from './src/screens/ClubsScreen';
+>>>>>>> 0afaec4345b39542dc3c7725de6b7333d830b4d6
 import ServicesScreen from './src/screens/ServicesScreen';
 
 import ScholarshipScreen from './src/screens/ScholarshipScreen';
@@ -79,6 +101,7 @@ function MainTabs() {
 
 export default function App() {
   return (
+<<<<<<< HEAD
     <SafeAreaProvider>
       <NavigationContainer>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -117,5 +140,47 @@ export default function App() {
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
+=======
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Splash" component={SplashScreen} />
+        <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="Register" component={RegisterScreen} />
+        <Stack.Screen name="Forgot" component={ForgotScreen} />
+        <Stack.Screen name="Main" component={MainTabs} />
+        <Stack.Screen name="Assignments" component={AssignmentsScreen} />
+        <Stack.Screen name="CampusMap" component={CampusMapScreen} />
+        <Stack.Screen name="FocusTimer" component={FocusTimerScreen} />
+        <Stack.Screen name="GpaCalculator" component={GpaCalculatorScreen} />
+        <Stack.Screen name="CourseDetail" component={CourseDetailScreen} />
+        <Stack.Screen name="ExamSchedule" component={ExamScheduleScreen} />
+        <Stack.Screen name="Library" component={LibraryScreen} />
+        <Stack.Screen name="Notifications" component={NotificationsScreen} />
+        <Stack.Screen name="Settings" component={SettingsScreen} />
+        <Stack.Screen name="Attendance" component={AttendanceScreen} />
+        <Stack.Screen name="Transcript" component={TranscriptScreen} />
+        <Stack.Screen name="CafeteriaMenu" component={CafeteriaMenuScreen} />
+        <Stack.Screen name="RoomBooking" component={RoomBookingScreen} />
+        <Stack.Screen name="ShuttleBus" component={ShuttleBusScreen} />
+        <Stack.Screen name="LectureNotes" component={LectureNotesScreen} />
+        <Stack.Screen name="TeacherContact" component={TeacherContactScreen} />
+        <Stack.Screen name="Dormitory" component={DormitoryScreen} />
+        <Stack.Screen name="Events" component={EventsScreen} />
+        <Stack.Screen name="Clubs" component={ClubsScreen} />
+    
+        <Stack.Screen name="Scholarship" component={ScholarshipScreen} />
+        <Stack.Screen name="StudentID" component={StudentIDScreen} />
+        <Stack.Screen name="AcademicCalendar" component={AcademicCalendarScreen} />
+        <Stack.Screen name="StudyMaterials" component={StudyMaterialsScreen} />
+        <Stack.Screen name="CareerCenter" component={CareerCenterScreen} />
+        <Stack.Screen name="Internship" component={InternshipScreen} />
+        <Stack.Screen name="LostFound" component={LostFoundScreen} />
+        <Stack.Screen name="FAQ" component={FAQScreen} />
+        <Stack.Screen name="TuitionFee" component={TuitionFeeScreen} />
+        <Stack.Screen name="StudentSupport" component={StudentSupportScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+>>>>>>> 0afaec4345b39542dc3c7725de6b7333d830b4d6
   );
 }
