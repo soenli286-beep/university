@@ -1,56 +1,62 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const courses = [
-  { name: 'Digital Thinking', teacher: 'Course instructor', progress: 65 },
-  { name: 'Computer Science', teacher: 'Course instructor', progress: 40 },
-  { name: 'Web Development', teacher: 'Course instructor', progress: 25 },
-  { name: 'Communication Skills', teacher: 'Course instructor', progress: 80 },
-];
+import { useCourses } from '../hooks/useCourses';
 
 export default function CoursesScreen() {
-  return (
-    <ScrollView style={s.container} contentContainerStyle={s.content}>
-      <Text style={s.title}>My Courses</Text>
+  const { courses, openCourse } = useCourses();
 
-      {courses.map(course => (
-        <View style={s.card} key={course.name}>
-          <Ionicons name="book-outline" size={35} color="#8D1B78" />
-          <View style={{ flex: 1 }}>
-            <Text style={s.name}>{course.name}</Text>
-            <Text style={s.muted}>{course.teacher}</Text>
-            <View style={s.track}>
-              <View style={[s.fill, { width: `${course.progress}%` }]} />
+  return (
+    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.heading}>My Courses</Text>
+
+        {courses.map((course) => (
+          <Pressable
+            key={course.title}
+            accessibilityRole="button"
+            accessibilityLabel={course.title}
+            onPress={() => openCourse(course)}
+            style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+          >
+            <Ionicons name="book-outline" size={29} color="#8D1B78" />
+
+            <View style={styles.cardBody}>
+              <Text style={styles.title}>{course.title}</Text>
+              <Text style={styles.caption}>Course instructor</Text>
+
+              <View style={styles.track}>
+                <View style={[styles.fill, { width: `${course.progress}%` }]} />
+              </View>
+
+              <Text style={styles.caption}>{course.progress}% completed</Text>
             </View>
-            <Text style={s.muted}>{course.progress}% completed</Text>
-          </View>
-        </View>
-      ))}
-    </ScrollView>
+
+            <Ionicons name="chevron-forward" size={16} color="#8D1B78" />
+          </Pressable>
+        ))}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8F4F8' },
-  content: { padding: 20 },
-  title: { fontSize: 25, fontWeight: 'bold', marginBottom: 15 },
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: '#F7F2F7' },
+  content: { padding: 16, gap: 12 },
+  heading: { fontSize: 24, fontWeight: '700', color: '#211D21' },
   card: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 14,
     flexDirection: 'row',
-    gap: 13,
     alignItems: 'center',
+    gap: 12,
+    padding: 14,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
   },
-  name: { fontSize: 15, fontWeight: 'bold', color: '#29212A' },
-  muted: { color: '#888', fontSize: 12, marginTop: 6 },
-  track: {
-    height: 6,
-    backgroundColor: '#EEE',
-    borderRadius: 5,
-    marginTop: 12,
-  },
-  fill: { height: 6, backgroundColor: '#8D1B78', borderRadius: 5 },
+  pressed: { backgroundColor: '#F1E4EF' },
+  cardBody: { flex: 1, gap: 6 },
+  title: { fontSize: 15, fontWeight: '700', color: '#211D21' },
+  caption: { fontSize: 12, color: '#625C62' },
+  track: { height: 5, borderRadius: 3, backgroundColor: '#ECE8EC', overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 3, backgroundColor: '#8D1B78' },
 });
