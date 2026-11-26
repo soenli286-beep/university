@@ -16,12 +16,7 @@ import CoursesScreen from './src/screens/CoursesScreen';
 import ScheduleScreen from './src/screens/ScheduleScreen';
 import ResultsScreen from './src/screens/ResultsScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
-<<<<<<< HEAD
-=======
-import AssignmentsScreen from './src/screens/AssignmentsScreen';
-import CampusMapScreen from './src/screens/CampusMapScreen';
-import FocusTimerScreen from './src/screens/FocusTimerScreen';
-import GpaCalculatorScreen from './src/screens/GpaCalculatorScreen';
+
 import CourseDetailScreen from './src/screens/CourseDetailScreen';
 import ExamScheduleScreen from './src/screens/ExamScheduleScreen';
 import LibraryScreen from './src/screens/LibraryScreen';
@@ -37,7 +32,6 @@ import TeacherContactScreen from './src/screens/TeacherContactScreen';
 import DormitoryScreen from './src/screens/DormitoryScreen';
 import EventsScreen from './src/screens/EventsScreen';
 import ClubsScreen from './src/screens/ClubsScreen';
->>>>>>> 0afaec4345b39542dc3c7725de6b7333d830b4d6
 import ServicesScreen from './src/screens/ServicesScreen';
 
 import ScholarshipScreen from './src/screens/ScholarshipScreen';
@@ -50,7 +44,6 @@ import LostFoundScreen from './src/screens/LostFoundScreen';
 import FAQScreen from './src/screens/FAQScreen';
 import TuitionFeeScreen from './src/screens/TuitionFeeScreen';
 import StudentSupportScreen from './src/screens/StudentSupportScreen';
-
 import GpaCalculatorScreen from './src/screens/GpaCalculatorScreen';
 import CampusMapScreen from './src/screens/CampusMapScreen';
 import AssignmentsScreen from './src/screens/AssignmentsScreen';
@@ -101,7 +94,7 @@ function MainTabs() {
 
 export default function App() {
   return (
-<<<<<<< HEAD
+
     <SafeAreaProvider>
       <NavigationContainer>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -140,7 +133,10 @@ export default function App() {
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
-=======
+  )
+} 
+
+
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Splash" component={SplashScreen} />
@@ -181,6 +177,4 @@ export default function App() {
         <Stack.Screen name="StudentSupport" component={StudentSupportScreen} />
       </Stack.Navigator>
     </NavigationContainer>
->>>>>>> 0afaec4345b39542dc3c7725de6b7333d830b4d6
-  );
-}
+

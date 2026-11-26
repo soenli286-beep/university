@@ -36,11 +36,11 @@ export default function FocusTimerScreen() {
             style={[styles.btn, { backgroundColor: isActive ? '#FF9800' : '#8D1B78' }]} 
             onPress={() => setIsActive(!isActive)}
           >
-<<<<<<< HEAD
+
             <Text style={styles.btnText}>{isActive ? 'Пауза' : 'Бастау'}</Text>
-=======
+
             <Text style={styles.btnText}>{isActive ? 'Пауза' : 'Нажать'}</Text>
->>>>>>> 0afaec4345b39542dc3c7725de6b7333d830b4d6
+
           </TouchableOpacity>
           
           <TouchableOpacity 
